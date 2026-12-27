@@ -1,0 +1,785 @@
+/* ==========================================================================
+   শ্রেয়ার জন্য আমাদের মহাবিশ্ব — Fullscreen Interactive Cosmic Experience
+   ========================================================================== */
+
+:root {
+  --cosmos-deep: #03040d;
+  --cosmos-mid: #0a1029;
+  --cosmos-warm: #241133;
+  --star-white: #fff7fb;
+  --rose-glow: #ff85b3;
+  --crimson-heart: #ff4d79;
+  --gold-light: #ffe2a8;
+  --sapphire: #87c4ff;
+  --font-serif: "Noto Serif Bengali", Georgia, "Kohinoor Bangla", serif;
+  --font-sans: "Hind Siliguri", "Noto Sans Bengali", "Kohinoor Bangla", system-ui, sans-serif;
+  --font-hand: "Galada", "Noto Serif Bengali", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--cosmos-deep);
+  color: var(--star-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 110%, #2a123f 0%, #0b1028 48%, #03040d 100%);
+}
+
+:where(button, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* Starfield & Nebula Layers */
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nebula {
+  position: fixed;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 25% 32%, rgba(255, 92, 148, 0.18), transparent 34%),
+    radial-gradient(ellipse at 78% 68%, rgba(84, 140, 255, 0.16), transparent 36%),
+    radial-gradient(ellipse at 52% 48%, rgba(255, 206, 130, 0.12), transparent 30%);
+  filter: blur(36px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nebula {
+    animation: nebulaDrift 20s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes nebulaDrift {
+  to {
+    transform: translate(3%, -2%) rotate(10deg) scale(1.1);
+  }
+}
+
+/* Offscreen YouTube Player Host */
+.yt-host {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  left: -9999px;
+  top: -9999px;
+  opacity: 0.001;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Minimal Floating Audio Pill */
+.audio-pill {
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 40px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 226, 168, 0.35);
+  background: rgba(10, 14, 34, 0.72);
+  backdrop-filter: blur(10px);
+  color: var(--star-white);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.audio-pill:hover {
+  border-color: var(--rose-glow);
+  background: rgba(34, 18, 52, 0.86);
+}
+
+.audio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 8px var(--gold-light);
+}
+
+.audio-pill[aria-pressed="true"] .audio-dot {
+  background: #6bf2b1;
+  box-shadow: 0 0 10px #6bf2b1;
+}
+
+/* ==========================================================================
+   SCENE 1: Floating Wax-Seal Envelope & Cosmic Apology Letter
+   ========================================================================== */
+.stage-envelope {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(4rem, env(safe-area-inset-top)) 1rem max(2.25rem, env(safe-area-inset-bottom));
+}
+
+.envelope-wrap {
+  width: min(560px, 100%);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.cosmic-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 9vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0.65rem 0 0.55rem;
+  text-shadow: 0 0 28px rgba(255, 133, 179, 0.45);
+}
+
+.cosmic-title span {
+  color: var(--rose-glow);
+}
+
+.cosmic-subtitle {
+  margin: 0 auto;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #e8daf5;
+}
+
+/* Tactile Envelope */
+.envelope-button {
+  position: relative;
+  display: block;
+  width: 220px;
+  height: 152px;
+  margin: 2rem auto 0.85rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.72));
+  transition: transform 0.35s ease;
+}
+
+.envelope-button:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.env {
+  position: absolute;
+  inset: 24px 0 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffe2f0, #d46ba4 58%, #8d3975);
+}
+
+.env::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(34deg, transparent 49%, #fff1f8 50%) left / 50% 100% no-repeat,
+    linear-gradient(-34deg, transparent 49%, #f7cbe3 50%) right / 50% 100% no-repeat;
+}
+
+.flap {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(145deg, #fff4fa, #f6c7e0);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 2;
+}
+
+.seal {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - 20px);
+  top: 74px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd1ea, #ad3168);
+  color: #ffffff;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 24px rgba(255, 130, 190, 0.7);
+  transition: opacity 0.4s ease;
+}
+
+.envelope-wrap.is-open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-wrap.is-open .seal {
+  opacity: 0;
+}
+
+.envelope-wrap.is-open .envelope-button {
+  margin-bottom: 0.25rem;
+}
+
+.tap-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: #f6d4ea;
+}
+
+/* Unfolded Letter Card */
+.cosmic-letter {
+  margin: 1.35rem auto 0;
+  padding: clamp(1.35rem, 4vw, 2rem);
+  border-radius: 18px;
+  background: linear-gradient(155deg, #fff9fc, #f8e9f2);
+  color: #3f203b;
+  text-align: left;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 158, 210, 0.28);
+  animation: letterReveal 0.85s ease both;
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cosmic-letter h2 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  text-align: center;
+  margin: 0 0 0.9rem;
+  color: #9e2f63;
+}
+
+.cosmic-letter p {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  line-height: 1.82;
+}
+
+.letter-sign {
+  margin-top: 1.1rem;
+  text-align: right;
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  color: #9e2f63;
+  line-height: 1.45;
+}
+
+/* Glowing Cosmic Buttons */
+.cosmic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 48px;
+  margin-top: 1.25rem;
+  padding: 0.72rem 1.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 198, 232, 0.7);
+  background: linear-gradient(125deg, rgba(162, 46, 108, 0.88), rgba(220, 74, 134, 0.92));
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgba(240, 88, 160, 0.45);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cosmic-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(255, 140, 200, 0.72);
+}
+
+.cosmic-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+}
+
+.cosmic-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 20px rgba(255, 226, 168, 0.28);
+}
+
+.mini-cosmic-btn {
+  min-block-size: 40px;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 226, 168, 0.4);
+  background: rgba(12, 16, 40, 0.72);
+  color: var(--star-white);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-cosmic-btn:hover {
+  border-color: var(--rose-glow);
+  background: rgba(45, 20, 62, 0.86);
+}
+
+/* ==========================================================================
+   SCENE 2: Fullscreen Spiral Galaxy & Interactive Constellation Sculpting
+   ========================================================================== */
+.stage-galaxy {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 20;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0e1336 0%, #03040d 76%);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.stage-galaxy.is-visible {
+  opacity: 1;
+}
+
+.spiral-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 2.2s ease;
+}
+
+.spiral-wrap.is-zoomed {
+  transform: scale(2.4) rotate(22deg);
+  opacity: 0.22;
+}
+
+#galaxyCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #galaxyCanvas {
+    animation: galaxyRotate 240s linear infinite;
+  }
+}
+
+@keyframes galaxyRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#shapeCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.galactic-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fff2cc 24%, rgba(255, 160, 210, 0.35) 55%, transparent 78%);
+  box-shadow: 0 0 30px #fff2cc, 0 0 80px rgba(155, 175, 255, 0.65);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* HUD inside the Galaxy */
+.galaxy-hud {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  padding: max(3.35rem, env(safe-area-inset-top)) 1rem max(1.15rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.hud-top,
+.star-memories-panel,
+.hud-bottom {
+  position: relative;
+  z-index: 6;
+  pointer-events: auto;
+  text-align: center;
+}
+
+.journey-kicker {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+}
+
+.journey-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 5.5vw, 2.35rem);
+  margin: 0.35rem 0 0.25rem;
+  color: #fff2fb;
+  text-shadow: 0 0 24px rgba(255, 130, 196, 0.7);
+}
+
+.journey-copy {
+  margin: 0 auto;
+  max-width: 46ch;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #e5dcf5;
+  text-shadow: 0 2px 10px #03040d;
+}
+
+/* Floating Starlight Photo Card inside Galaxy */
+.star-memories-panel {
+  margin: 0.75rem auto;
+  width: min(92vw, 360px);
+}
+
+.star-photo-card {
+  padding: 0.7rem;
+  border-radius: 18px;
+  background: rgba(12, 14, 38, 0.68);
+  border: 1px solid rgba(255, 210, 232, 0.38);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62), 0 0 28px rgba(255, 133, 179, 0.22);
+}
+
+.star-photo-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #080a1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 36dvh;
+}
+
+.star-photo-frame img {
+  width: 100%;
+  max-height: 36dvh;
+  object-fit: contain;
+  display: block;
+}
+
+.star-photo-meta {
+  margin-top: 0.6rem;
+}
+
+.star-counter {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.star-caption {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.38;
+  color: #fff3fa;
+}
+
+.star-photo-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.preload-pool {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.galaxy-note {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  color: rgba(235, 224, 248, 0.8);
+}
+
+.hud-bottom .cosmic-btn {
+  margin-top: 0.4rem;
+}
+
+/* ==========================================================================
+   SCENE 3: Cosmic Forgiveness Question (Disappearing No Button)
+   ========================================================================== */
+.forgive-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: radial-gradient(circle at center, rgba(24, 12, 42, 0.52), rgba(3, 4, 13, 0.82));
+  backdrop-filter: blur(6px);
+}
+
+.forgive-glass {
+  width: min(94vw, 460px);
+  padding: clamp(1.35rem, 4vw, 2.25rem);
+  border-radius: 22px;
+  background: rgba(14, 16, 42, 0.82);
+  border: 1px solid rgba(255, 200, 228, 0.38);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 42px rgba(255, 118, 178, 0.26);
+  text-align: center;
+}
+
+.forgive-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  margin: 0.4rem 0 0.55rem;
+  color: #fff3fb;
+}
+
+.plea-line {
+  min-block-size: 2.8rem;
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--rose-glow);
+  line-height: 1.55;
+}
+
+.forgive-arena {
+  position: relative;
+  min-block-size: 13rem;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.forgive-arena .cosmic-btn {
+  margin-top: 0;
+}
+
+.cosmic-yes {
+  background: linear-gradient(125deg, #1b8c5a, #32b87b);
+  border-color: rgba(164, 255, 212, 0.65);
+  box-shadow: 0 0 26px rgba(50, 184, 123, 0.45);
+  z-index: 2;
+}
+
+.cosmic-no {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 190, 210, 0.4);
+  box-shadow: none;
+  z-index: 3;
+}
+
+.cosmic-no.is-dodging {
+  position: absolute;
+  transition: left 0.2s ease-out, top 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.attempt-note {
+  min-block-size: 1.5rem;
+  margin: 0.8rem 0 0;
+  font-size: 0.86rem;
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   SCENE 4: Fullscreen Stardust Portrait Morph & Cosmic Finale
+   ========================================================================== */
+.portrait-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(3.6rem, env(safe-area-inset-top)) 1rem max(1.75rem, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 50% 42%, #24113d 0%, #0b0922 56%, #02030a 100%);
+  overscroll-behavior: contain;
+}
+
+@media (min-height: 740px) {
+  .portrait-stage {
+    align-items: center;
+  }
+}
+
+.portrait-inner {
+  width: min(94vw, 520px);
+  text-align: center;
+}
+
+.portrait-frame {
+  position: relative;
+  width: fit-content;
+  max-width: min(86vw, 390px);
+  margin: 0 auto 14px;
+  padding: 7px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff1c9, #ff99d6, #8be4ff, #fff1c9);
+  box-shadow: 0 0 32px rgba(255, 148, 214, 0.55), 0 0 85px rgba(135, 196, 255, 0.35);
+}
+
+.morph-canvas {
+  position: absolute;
+  inset: 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  border-radius: 16px;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.portrait {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 46dvh;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 16px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.portrait-frame.revealed .portrait {
+  opacity: 1;
+}
+
+.portrait-frame.revealed .morph-canvas {
+  opacity: 0;
+}
+
+.portrait-caption {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+  margin: 0.4rem 0 0.25rem;
+  color: #ffe3f8;
+  text-shadow: 0 0 22px rgba(255, 126, 200, 0.7);
+}
+
+.caption-small {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: #e2d1f4;
+}
+
+.love-line {
+  margin: 0.65rem auto 0.75rem;
+  max-width: 44ch;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: #ffe8f6;
+}
+
+.finale-photo-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.finale-counter {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.share-row .cosmic-btn {
+  margin-top: 0.65rem;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.9rem;
+}
+
+.copy-feedback {
+  min-block-size: 1.4rem;
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #77f2b5;
+}

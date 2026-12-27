@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#040614">
+  <title>শ্রেয়ার জন্য আমাদের ছোট্ট মহাবিশ্ব ♡</title>
+  <meta name="description" content="শ্রেয়ার জন্য মন থেকে তৈরি একটি পূর্ণ-স্ক্রিন তারার মহাবিশ্ব ও ক্ষমা চাওয়ার গল্প।">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff7597' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background Deep Starfield + Shooting Stars + Ambient Nebula -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <!-- Offscreen YouTube Player Host for Background Song (3HbpeQkEOZg) -->
+  <div id="yt-player-host" class="yt-host" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Minimal Floating Audio Pill (top-right, no website header) -->
+  <button type="button" id="audio-pill" class="audio-pill" aria-pressed="false" aria-label="মিউজিক নিয়ন্ত্রণ">
+    <span class="audio-dot" aria-hidden="true"></span>
+    <span id="audio-text">মিউজিক চালু হচ্ছে...</span>
+  </button>
+
+  <!-- SCENE 1: Glowing Wax-Seal Envelope & Apology Letter in Space -->
+  <main id="scene-envelope" class="stage stage-envelope">
+    <div class="envelope-wrap" id="envelope-wrap">
+      <p class="eyebrow">শুধু আমার শ্রেয়ার জন্য</p>
+      <h1 class="cosmic-title">শ্রেয়া <span>♡</span></h1>
+      <p class="cosmic-subtitle">
+        দুই লাইনের মেসেজে আমার মনের কথা বোঝানো যাবে না।<br>
+        তাই তোমার জন্য আমাদের একটা ছোট্ট মহাবিশ্ব সাজিয়েছি।
+      </p>
+
+      <button type="button" class="envelope-button" id="open-envelope" aria-label="খাম খুলে চিঠি পড়ো">
+        <span class="env" aria-hidden="true"></span>
+        <span class="flap" aria-hidden="true"></span>
+        <span class="seal" aria-hidden="true">♥</span>
+      </button>
+      <p class="tap-hint" id="tap-hint">✦ &nbsp; খামে ট্যাপ করে চিঠি খোলো &nbsp; ✦</p>
+
+      <article class="cosmic-letter" id="cosmic-letter" hidden>
+        <h2>প্রিয় শ্রেয়া,</h2>
+        <p>
+          আমার জন্য তোমার মুখের হাসি একটুও ম্লান হয়েছে—এই ভাবনাটাই আমাকে ভীষণ কষ্ট দেয়।
+          যেখানে শুধু চুপ করে তোমার অভিমান শোনা উচিত ছিল, সেখানে আমার জেদ আর অহংকারই ভুল করে ফেলেছিল।
+        </p>
+        <p>
+          পূজার প্যান্ডেলে ম্যাচিং পিঙ্ক পরা রাত, ক্যাফের দুষ্টুমি, ঘাসের ওপর বসে পিৎজা খাওয়া,
+          আর রাত ১১:৩৫-এর ভিডিও কল—তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ।
+        </p>
+        <p>
+          আমি কোনো অজুহাত দিচ্ছি না, শ্রেয়া। আমি সত্যিই, মন থেকে সরি।
+          এই তারাদের মাঝে শুধু একটাই কথা বলার আছে—আমার পুরো জগৎটা তোমাকেই ঘিরে।
+        </p>
+        <div class="letter-sign">
+          ইতি,<br>তোমাকে ভীষণ ভালোবাসা একটা বোকা ছেলে ♡
+        </div>
+      </article>
+
+      <button type="button" class="cosmic-btn" id="enter-universe-btn" hidden>
+        আমাদের মহাবিশ্বে চলো ✦
+      </button>
+    </div>
+  </main>
+
+  <!-- SCENE 2: Fullscreen Interactive Spiral Galaxy + Constellation Sculpting + Star Memories -->
+  <section id="scene-galaxy" class="stage-galaxy" aria-label="আমাদের তারার মহাবিশ্ব" hidden>
+    <div class="spiral-wrap" id="spiral-wrap">
+      <canvas id="galaxyCanvas" aria-hidden="true"></canvas>
+      <canvas id="shapeCanvas" aria-label="স্ক্রিনে ছুঁয়ে তারার নকশা বানাও"></canvas>
+      <div class="galactic-core" aria-hidden="true"></div>
+    </div>
+
+    <div class="galaxy-hud" id="galaxy-hud">
+      <div class="hud-top">
+        <p class="journey-kicker" id="journey-kicker">আমাদের নিজস্ব আকাশ</p>
+        <h2 class="journey-title" id="journey-title">একটু থামো, শ্রেয়া...</h2>
+        <p class="journey-copy" id="journey-copy">
+          স্ক্রিনের যেকোনো জায়গায় আঙুল বোলাও বা ট্যাপ করো—তারারা তোমার জন্য হৃদয় আর প্রজাপতি আঁকবে।
+        </p>
+      </div>
+
+      <!-- Floating Star-Memories Deck inside the Galaxy (All 10 Real Photos) -->
+      <div class="star-memories-panel" id="star-memories-panel">
+        <div class="star-photo-card" id="star-photo-card">
+          <div class="star-photo-frame">
+            <img
+              id="star-photo-img"
+              src="photos/01-puja-pink-night.jpg"
+              alt="দুর্গাপূজার প্যান্ডেলের আলোয় ম্যাচিং গোলাপি শার্টে শ্রেয়া ও আমি"
+              width="1024"
+              height="768"
+              decoding="async"
+            >
+          </div>
+          <div class="star-photo-meta">
+            <span class="star-counter" id="star-counter">স্মৃতি ১ / ১০</span>
+            <p class="star-caption" id="star-caption">দুর্গাপূজার আলোয় ম্যাচিং গোলাপি — আমার সবচেয়ে প্রিয় হাসি।</p>
+          </div>
+          <div class="star-photo-controls">
+            <button type="button" id="star-prev" class="mini-cosmic-btn">আগের</button>
+            <button type="button" id="star-next" class="mini-cosmic-btn">পরের</button>
+          </div>
+        </div>
+
+        <!-- Hidden preload pool so all 10 photos load immediately at page init -->
+        <div class="preload-pool" aria-hidden="true">
+          <img src="photos/01-puja-pink-night.jpg" alt="" width="1024" height="768">
+          <img src="photos/02-saree-cafe-smirk.jpg" alt="" width="768" height="1024">
+          <img src="photos/03-traditional-elegance.jpg" alt="" width="683" height="1024">
+          <img src="photos/04-cafe-pout.jpg" alt="" width="768" height="1024">
+          <img src="photos/05-midnight-pizza-picnic.jpg" alt="" width="768" height="1024">
+          <img src="photos/06-yellow-gingham-fest.jpg" alt="" width="1024" height="768">
+          <img src="photos/07-twinning-in-pink.jpg" alt="" width="1024" height="768">
+          <img src="photos/08-late-night-videocall.jpg" alt="" width="473" height="1024">
+          <img src="photos/09-golden-hour-walk.jpg" alt="" width="1024" height="768">
+          <img src="photos/10-matching-titan-watches.jpg" alt="" width="768" height="1024">
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <p class="galaxy-note" id="galaxy-note">প্রতিটি তারা আমাদের এক একটা স্মৃতি · সব ছবি দেখে সামনে এগোও</p>
+        <button type="button" class="cosmic-btn" id="to-forgive-btn">
+          তারাদের আলো একসাথে করো ✨
+        </button>
+      </div>
+    </div>
+
+    <!-- SCENE 3: Cosmic Forgiveness Question Inside the Galaxy -->
+    <div class="forgive-overlay" id="forgive-overlay" hidden>
+      <div class="forgive-glass">
+        <p class="journey-kicker">শেষ একটি প্রশ্ন</p>
+        <h2 class="forgive-title">শ্রেয়া, মান ভাঙলো কি? 🥺</h2>
+        <p class="plea-line" id="plea-line" aria-live="polite">
+          এই বোকা ছেলেটাকে কি এবার ক্ষমা করে দেওয়া যায়?
+        </p>
+
+        <div class="forgive-arena" id="forgive-arena">
+          <button type="button" id="yes-btn" class="cosmic-btn cosmic-yes">
+            হ্যাঁ, ক্ষমা করলাম ❤️
+          </button>
+          <button type="button" id="no-btn" class="cosmic-btn cosmic-no">
+            না, এখনও রাগ 😤
+          </button>
+        </div>
+
+        <p class="attempt-note" id="attempt-note" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- SCENE 4: Stardust Portrait Morph & Fullscreen Cosmic Finale -->
+    <div class="portrait-stage" id="portrait-stage" hidden>
+      <div class="portrait-inner">
+        <div class="portrait-frame morphing" id="portrait-frame">
+          <canvas class="morph-canvas" id="morphCanvas" aria-hidden="true"></canvas>
+          <img
+            class="portrait"
+            id="finale-portrait"
+            src="photos/01-puja-pink-night.jpg"
+            alt="দুর্গাপূজার আলোয় ম্যাচিং গোলাপি শার্টে শ্রেয়া ও আমার হাসিমুখের ছবি"
+            width="1024"
+            height="768"
+          >
+        </div>
+
+        <h2 class="portrait-caption">আমাদের মহাবিশ্ব ❤️</h2>
+        <p class="caption-small">হাজার তারার মাঝখান থেকে আমাদের গল্প</p>
+        <p class="love-line" id="finale-love-line">
+          ধন্যবাদ শ্রেয়া, আবার আমার পৃথিবীটা আলোকিত করার জন্য। কথা দিচ্ছি, আর কখনো এমন ভুল হবে না।
+        </p>
+
+        <div class="finale-photo-switcher" aria-label="সব স্মৃতি দেখো">
+          <button type="button" id="finale-prev" class="mini-cosmic-btn">আগের ছবি</button>
+          <span id="finale-counter" class="finale-counter">১ / ১০</span>
+          <button type="button" id="finale-next" class="mini-cosmic-btn">পরের ছবি</button>
+        </div>
+
+        <div class="share-row">
+          <button type="button" id="copy-reply-btn" class="cosmic-btn">
+            হোয়াটসঅ্যাপে উত্তর কপি করো 💌
+          </button>
+          <button type="button" id="save-photo-btn" class="cosmic-btn cosmic-secondary">
+            ছবি সেভ করো ✦
+          </button>
+          <button type="button" id="replay-btn" class="cosmic-btn cosmic-secondary">
+            আবার দেখো ↺
+          </button>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
