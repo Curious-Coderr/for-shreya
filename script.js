@@ -1,6 +1,6 @@
 /* ==========================================================================
    শ্রেয়ার জন্য আমাদের ছোট্ট মহাবিশ্ব — Interactive Cosmic Experience
-   - Song: "Ek Minute Er Chumu" (YouTube: SZkiwWV88oQ)
+   - Background music via YouTube IFrame API
    - Global top-layer touch/drag heart, butterfly, infinity & star sculpting
    - Reference-grade 10,500-star spiral galaxy + counter-rotating gas clouds
    - Unobstructed galaxy stage -> 10-photo star album -> no-countdown vanish
@@ -89,7 +89,7 @@
   ];
 
   /* ------------------------------------------------------------------------
-     1. Background Song: "Ek Minute Er Chumu" (YouTube SZkiwWV88oQ)
+     1. Background Song (YouTube IFrame API)
      ------------------------------------------------------------------------ */
   const audioPill = document.getElementById('audio-pill');
   const audioText = document.getElementById('audio-text');
@@ -134,7 +134,7 @@
   function updateAudioUI(playing) {
     if (!audioPill || !audioText) return;
     audioPill.setAttribute('aria-pressed', String(playing));
-    audioText.textContent = playing ? 'এক মিনিটের চুমু ♪ (থামাও)' : 'এক মিনিটের চুমু ♪ (চালাও)';
+    audioText.textContent = playing ? 'গান চলছে ♪ (থামাও)' : 'গান চালাও ♪';
   }
 
   function verifyPlaybackOrShowCard() {
