@@ -684,10 +684,10 @@
       const cx = arenaRect.left + cl;
       const cy = arenaRect.top + ct;
       const overlaps = !(
-        cx + noRect.width + 6 < yesRect.left ||
-        cx - 6 > yesRect.right ||
-        cy + noRect.height + 6 < yesRect.top ||
-        cy - 6 > yesRect.bottom
+        cx + noRect.width + 18 < yesRect.left ||
+        cx - 18 > yesRect.right ||
+        cy + noRect.height + 18 < yesRect.top ||
+        cy - 18 > yesRect.bottom
       );
       if (!overlaps) {
         chosenL = cl;
